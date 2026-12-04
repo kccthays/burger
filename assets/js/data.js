@@ -33,7 +33,7 @@ window.OFICIO = {
   itens: [
     // Burgers
     { id: 'classico', cat: 'burgers', nome: 'O Clássico', preco: 42, selo: 'da casa',
-      desc: 'Blend 180g, cheddar inglês, alface, tomate, bacon da casa e maionese de alho assado no brioche.' },
+      desc: 'Blend 180g, cheddar inglês, alface, tomate, bacon da casa e molho da casa no brioche com gergelim.' },
     { id: 'duplo-brasa', cat: 'burgers', nome: 'Duplo Brasa', preco: 46,
       desc: 'Dois smash de 100g com crosta caramelizada, cheddar em dobro e cebola na chapa.' },
     { id: 'verde-oficio', cat: 'burgers', nome: 'Verde Ofício', preco: 44,

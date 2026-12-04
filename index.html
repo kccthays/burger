@@ -47,30 +47,12 @@
 
 <main id="conteudo">
 
-  <!-- HERO: os ingredientes caem e montam o burger conforme o scroll -->
-  <section class="hero on-red" data-hero aria-label="O Clássico do Ofício, montado camada por camada">
-    <div class="hero__giant" aria-hidden="true" data-giant>Ofício</div>
-
-    <div class="stage" data-stage>
-      <div class="plate" data-plate></div>
-      <!-- de baixo para cima; posições finais em px no palco de 440×760 -->
-      <img class="ing" data-ing="0" src="assets/img/paobase.webp" alt="" width="400" height="107" style="left:20px;top:583px;width:400px">
-      <img class="ing" data-ing="1" src="assets/img/alface.webp"  alt="" width="430" height="243" style="left:5px;top:399px;width:430px">
-      <img class="ing" data-ing="2" src="assets/img/blend.webp"   alt="" width="390" height="208" style="left:25px;top:408px;width:390px">
-      <img class="ing" data-ing="3" src="assets/img/cheddar.webp" alt="" width="420" height="249" style="left:10px;top:361px;width:420px">
-      <img class="ing" data-ing="4" src="assets/img/bacon.webp"   alt="" width="410" height="111" style="left:15px;top:379px;width:410px">
-      <img class="ing" data-ing="5" src="assets/img/tomate.webp"  alt="" width="400" height="95"  style="left:20px;top:359px;width:400px">
-      <img class="ing" data-ing="6" src="assets/img/paotopo.webp" alt="" width="400" height="200" style="left:20px;top:222px;width:400px">
-
-      <!-- ficha técnica -->
-      <div class="tag tag--l" data-tag="6" style="left:-300px;top:270px;--len:200px"><span class="tag__num">07</span><b>Brioche na manteiga</b><small>fermentação de 24h, gergelim tostado</small><i class="tag__line"></i><i class="tag__dot"></i></div>
-      <div class="tag tag--r" data-tag="3" style="left:536px;top:452px;--len:200px"><span class="tag__num">04</span><b>Cheddar inglês</b><small>maturado 12 meses, derretido no vapor</small><i class="tag__line"></i><i class="tag__dot"></i></div>
-      <div class="tag tag--r" data-tag="5" style="left:536px;top:362px;--len:170px"><span class="tag__num">06 · 05</span><b>Tomate + bacon</b><small>bacon defumado na casa por 6h</small><i class="tag__line"></i><i class="tag__dot"></i></div>
-      <div class="tag tag--r" data-tag="2" style="left:536px;top:540px;--len:130px"><span class="tag__num">03</span><b>Blend 180g</b><small>acém + costela, moído toda manhã</small><i class="tag__line"></i><i class="tag__dot"></i></div>
-      <div class="tag tag--r" data-tag="1" style="left:536px;top:626px;--len:112px"><span class="tag__num">02</span><b>Alface americana</b><small>de produtor local, colhida no dia</small><i class="tag__line"></i><i class="tag__dot"></i></div>
+  <!-- HERO: vídeo do burger sendo montado, controlado pelo scroll, com legenda por camada -->
+  <section class="hero on-dark" data-hero aria-label="O Clássico do Ofício, montado camada por camada">
+    <div class="hero__media" aria-hidden="true">
+      <canvas class="hero__canvas" data-canvas></canvas>
+      <div class="hero__shade"></div>
     </div>
-
-    <p class="hero__caption" data-caption aria-hidden="true">Pão de baixo, tostado na manteiga</p>
 
     <div class="hero__copy">
       <div class="hero__state hero__state--a">
@@ -80,16 +62,20 @@
         <a class="btn" href="cardapio.html">Montar meu pedido <span class="btn__arr" aria-hidden="true">→</span></a>
       </div>
       <div class="hero__state hero__state--b" aria-hidden="true">
-        <p class="eyebrow">O Clássico do Ofício</p>
+        <p class="eyebrow">O Clássico do Ofício · R$ 42</p>
         <p class="h1" role="heading" aria-level="2">Pronto. Agora é <em>o seu</em>.</p>
         <a class="btn" href="cardapio.html" tabindex="-1">Ir para o cardápio <span class="btn__arr" aria-hidden="true">→</span></a>
       </div>
     </div>
 
-    <ol class="hero__progress" aria-hidden="true" data-progress>
-      <li class="on">01 Pão</li><li>02 Folhas</li><li>03 Blend</li><li>04 Cheddar</li><li>05 Bacon</li><li>06 Tomate</li><li>07 Coroa</li>
-    </ol>
-    <div class="hero__count" aria-hidden="true"><strong data-counter>1<span>/7 camadas</span></strong>montado em 4 min na chapa</div>
+    <!-- legenda: muda a cada camada que cai no vídeo -->
+    <div class="legenda" data-legenda aria-hidden="true">
+      <p class="legenda__num"><b data-leg-n>01</b> / 08 · camada</p>
+      <div class="legenda__mask"><p class="legenda__nome" data-leg-nome>Pão de baixo</p></div>
+      <p class="legenda__desc" data-leg-desc>brioche tostado na manteiga</p>
+      <ol class="legenda__bar" data-leg-bar><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+    </div>
+
     <p class="hero__hint" aria-hidden="true">Role para montar ↓</p>
   </section>
 
