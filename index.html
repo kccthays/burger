@@ -47,7 +47,7 @@
 
 <main id="conteudo">
 
-  <!-- HERO: vídeo do burger sendo montado, controlado pelo scroll, com legenda por camada -->
+  <!-- HERO: vídeo do burger sendo montado (toca ao carregar), com legenda por camada -->
   <section class="hero on-dark" data-hero aria-label="O Clássico do Ofício, montado camada por camada">
     <div class="hero__media" aria-hidden="true">
       <canvas class="hero__canvas" data-canvas></canvas>
@@ -58,7 +58,7 @@
       <div class="hero__state hero__state--a">
         <p class="eyebrow">Desde a primeira chapa</p>
         <h1>Um burger se <em>monta</em> camada por camada.</h1>
-        <p class="hero__lead">Role a página e veja o seu ser montado. Pão de fermentação lenta, blend moído no dia, cheddar maturado.</p>
+        <p class="hero__lead">Veja o seu ser montado, camada por camada. Pão de fermentação lenta, blend moído no dia, cheddar maturado.</p>
         <a class="btn" href="cardapio.html">Montar meu pedido <span class="btn__arr" aria-hidden="true">→</span></a>
       </div>
       <div class="hero__state hero__state--b" aria-hidden="true">
@@ -75,8 +75,9 @@
       <p class="legenda__desc" data-leg-desc>brioche tostado na manteiga</p>
       <ol class="legenda__bar" data-leg-bar><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
     </div>
+    <button class="hero__replay" type="button" data-replay>↺ Ver de novo</button>
 
-    <p class="hero__hint" aria-hidden="true">Role para montar ↓</p>
+    <p class="hero__hint" aria-hidden="true">Role para conhecer ↓</p>
   </section>
 
   <!-- HISTÓRIA -->

@@ -141,7 +141,7 @@ em { font-style: italic; }
   background: var(--preto); color: var(--fg);
 }
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
-.hero__media { position: absolute; inset: 0; background: var(--preto) url(../frames/d/240.webp) center 70% / cover no-repeat; }
+.hero__media { position: absolute; inset: 0; background: var(--preto) url(../img/hero-final.webp) center 70% / cover no-repeat; }
 .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* sombra nas laterais e embaixo para o texto ler bem sobre o vídeo */
 .hero__shade {
@@ -165,7 +165,7 @@ em { font-style: italic; }
 .hero__lead { color: var(--muted); margin-bottom: 26px; max-width: 360px; }
 
 /* legenda na frente do vídeo */
-.legenda { position: absolute; right: var(--gutter); bottom: 72px; width: 320px; z-index: 3; transition: opacity .5s var(--ease); }
+.legenda { position: absolute; right: var(--gutter); bottom: 72px; width: 320px; z-index: 3; }
 .legenda__num { font: 600 12px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
 .legenda__num b { color: var(--amarelo); font-weight: 600; }
 .legenda__mask { overflow: hidden; padding-bottom: .12em; margin-bottom: 6px; }
@@ -177,7 +177,16 @@ em { font-style: italic; }
 .hero.is-done .legenda__num b { color: var(--amarelo); }
 
 .hero__hint { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 3; font: 500 11px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); transition: opacity .3s; }
-.hero.is-intro .hero__hint, .hero.is-building .hero__hint, .hero.is-done .hero__hint { opacity: 0; }
+.hero.is-intro .hero__hint, .hero.is-building .hero__hint { opacity: 0; }
+.hero__replay {
+  position: absolute; right: var(--gutter); top: calc(var(--header-h) + 18px); z-index: 3;
+  font: 600 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--muted);
+  padding: 10px 14px; box-shadow: inset 0 0 0 1px var(--rule);
+  opacity: 0; pointer-events: none; transition: opacity .4s var(--ease), color .2s, box-shadow .2s;
+}
+.hero.is-done .hero__replay { opacity: 1; pointer-events: auto; }
+.hero__replay:hover { color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+.reduced .hero__replay { display: none; }
 
 @media (max-width: 1099px) {
   .hero__shade {

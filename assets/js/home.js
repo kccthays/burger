@@ -1,4 +1,4 @@
-/* Ofício — Home: hero em vídeo controlado pelo scroll, história, destaques, horário */
+/* Ofício — Home: hero em vídeo com legenda, história, destaques, horário */
 (function () {
   const root = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,40 +27,19 @@
     ['Molho do Ofício', 'receita da casa, sem pressa'],
     ['Coroa de brioche', 'fermentação de 24h, gergelim tostado']
   ];
-  const FPS = 24, FRAMES = 240, DONE_AT = 7.85, INTRO_END = 0.8, VIDEO_END = (FRAMES - 1) / FPS;
+  const DONE_AT = 7.85, VIDEO_END = 9.95;
 
-  /* ---------- quadros do vídeo (sequência de imagens: scrub suave em qualquer navegador) ---------- */
+  /* ---------- vídeo: toca sozinho ao carregar; desenhado num canvas para caber no layout ---------- */
   const small = Math.min(window.innerWidth, window.innerHeight * 16 / 9) < 760;
-  const dir = 'assets/frames/' + (small ? 'm' : 'd') + '/';
-  const frames = new Array(FRAMES);
+  const video = document.createElement('video');
+  video.muted = true; video.playsInline = true; video.preload = 'auto';
+  video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
+  const ext = video.canPlayType('video/webm; codecs="vp9"') ? '.webm' : '.mp4';
+  video.src = 'assets/video/hero' + (small ? '-m' : '') + ext;
+  const finalImg = new Image();
+  let source = null;     // o que está sendo desenhado: o vídeo ou a foto final
   let cur = 0;           // tempo atual do vídeo, em segundos
-  let drawn = -1;
-  function loadFrames(onFirst) {
-    let next = 0, firstDone = false, ok = 0;
-    const order = [FRAMES - 1, ...Array.from({ length: FRAMES - 1 }, (_, i) => i)];
-    function one() {
-      if (next >= order.length) return;
-      const i = order[next++], img = new Image();
-      img.decoding = 'async';
-      img.onload = img.onerror = () => {
-        if (img.naturalWidth) frames[i] = img;
-        ok++;
-        if (!firstDone && ok >= 24) { firstDone = true; onFirst(); }
-        if (Math.abs(i - Math.round(cur * FPS)) < 3) { drawn = -1; render(); }
-        one();
-      };
-      img.src = dir + String(i + 1).padStart(3, '0') + '.webp';
-    }
-    for (let k = 0; k < 6; k++) one();
-    setTimeout(() => { if (!firstDone) { firstDone = true; onFirst(); } }, 2500);
-  }
-  function nearestFrame(i) {
-    for (let d = 0; d < FRAMES; d++) {
-      if (frames[i - d]) return frames[i - d];
-      if (frames[i + d]) return frames[i + d];
-    }
-    return null;
-  }
+  const replay = hero.querySelector('[data-replay]');
 
   /* ---------- enquadramento: o burger sempre cabe na área livre ---------- */
   let box = null, dpr = 1;
@@ -90,15 +69,12 @@
     let y = area.y + area.h / 2 - 0.62 * vh;
     if (W >= 1100 && y + vh < H) y = Math.min(H - vh, area.y + area.h - 0.97 * vh); // apoia a pedra no rodapé
     box = { x, y, w: vw, h: vh };
-    drawn = -1; render();
+    render();
   }
   function render() {
-    if (!box) return;
-    const i = Math.max(0, Math.min(FRAMES - 1, Math.round(cur * FPS)));
-    if (i === drawn) return;
-    const img = nearestFrame(i);
-    if (!img) return;
-    drawn = frames[i] ? i : -1;
+    const img = source;
+    if (!box || !img) return;
+    if (img === video ? video.readyState < 2 : !img.naturalWidth) return;
     const W = canvas.width, H = canvas.height, k = dpr;
     const x = box.x * k, y = box.y * k, w = box.w * k, h = box.h * k;
     ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
@@ -138,7 +114,7 @@
           .to(legDesc, { opacity: 1, duration: .3 }, '<.05');
       }
     }
-    const done = cur >= DONE_AT, building = cur > INTRO_END + .15 && !done;
+    const done = cur >= DONE_AT, building = !done;
     hero.classList.toggle('is-building', building);
     if (done !== hero.classList.contains('is-done')) {
       hero.classList.toggle('is-done', done);
@@ -190,38 +166,46 @@
     }
   })();
 
-  /* ---------- sem animação: mostra o burger pronto ---------- */
+  /* ---------- burger pronto (sem movimento, ou se o vídeo não puder tocar) ---------- */
+  function showFinal() {
+    source = finalImg;
+    if (!finalImg.src) finalImg.src = 'assets/img/hero-final.webp';
+    if (finalImg.complete) render(); else finalImg.onload = render;
+    setTime(VIDEO_END);
+  }
   if (reduced || !hasGsap) {
-    layout(); setTime(VIDEO_END);
-    frames[FRAMES - 1] = null;
-    const img = new Image();
-    img.onload = () => { frames[FRAMES - 1] = img; drawn = -1; render(); };
-    img.src = dir + FRAMES + '.webp';
+    layout(); showFinal();
+    if (window.gsap) gsap.set(leg, { opacity: 1 });
     window.addEventListener('resize', layout);
     return;
   }
 
   gsap.registerPlugin(ScrollTrigger);
 
-  /* ---------- HERO ---------- */
-  // t = intro (0 → 0.8s, toca sozinho: o pão de baixo cai) + scroll (0.8s → fim)
-  const play = { intro: 0, scroll: 0 };
-  const sync = () => setTime(play.intro + play.scroll * (VIDEO_END - INTRO_END));
+  /* ---------- HERO: o vídeo toca uma vez; a legenda segue o tempo do vídeo ---------- */
   layout(); setTime(0);
-  gsap.set(['.hero__state--a > *', leg], { opacity: 0, y: 20 });
   hero.classList.add('is-intro');
-  loadFrames(() => {
-    gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .to(play, { intro: INTRO_END, duration: INTRO_END, ease: 'none', onUpdate: sync }, 0)
-      .to('.hero__state--a > *', { opacity: 1, y: 0, stagger: .08, duration: .8 }, .2)
-      .to(leg, { opacity: 1, y: 0, duration: .8 }, .45)
-      .add(() => hero.classList.remove('is-intro'), .9);
-  });
-
-  ScrollTrigger.create({
-    trigger: hero, start: 'top top', end: () => '+=' + Math.round(window.innerHeight * 3.4),
-    pin: true, invalidateOnRefresh: true,
-    onUpdate: self => gsap.to(play, { scroll: self.progress, duration: .5, ease: 'power2.out', overwrite: 'auto', onUpdate: sync })
+  gsap.from('.hero__state--a > *', { opacity: 0, y: 20, stagger: .08, duration: .8, ease: 'power3.out', delay: .2 });
+  gsap.from(leg, { opacity: 0, y: 20, duration: .8, ease: 'power3.out', delay: .5 });
+  let raf = 0;
+  function tick() {
+    setTime(video.currentTime); render();
+    raf = video.paused || video.ended ? 0 : requestAnimationFrame(tick);
+  }
+  function start() {
+    source = video;
+    video.currentTime = 0;
+    const pr = video.play();
+    if (pr && pr.catch) pr.catch(showFinal);   // autoplay bloqueado (ex.: modo economia no iPhone)
+  }
+  video.addEventListener('playing', () => { hero.classList.remove('is-intro'); if (!raf) raf = requestAnimationFrame(tick); });
+  video.addEventListener('ended', () => { setTime(VIDEO_END); render(); });
+  video.addEventListener('error', showFinal);
+  if (video.readyState >= 3) start(); else video.addEventListener('canplay', start, { once: true });
+  setTimeout(() => { if (source === null) showFinal(); }, 6000);   // rede lenta: mostra o burger pronto
+  if (replay) replay.addEventListener('click', () => {
+    if (source !== video) { source = video; }
+    setTime(0); video.currentTime = 0; video.play().catch(showFinal);
   });
 
   /* ---------- HISTÓRIA: palavras acendem com o scroll ---------- */
